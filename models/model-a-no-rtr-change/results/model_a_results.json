@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "valid_valid",
+    "description": "RPKI Valid and supplemental Valid",
+    "route_prefix": "203.0.113.0/24",
+    "origin_as": "64500",
+    "rpki_result": "Valid",
+    "supplemental_result": "Valid",
+    "action": "accept",
+    "reason": "authoritative RPKI Valid",
+    "rpki_evidence": "rpki-authoritative:203.0.113.0/24:maxlen=24:AS64500:priority=100",
+    "supplemental_evidence": "supplemental-local:203.0.113.0/24:maxlen=24:AS64500:priority=50"
+  },
+  {
+    "case_id": "valid_invalid",
+    "description": "RPKI Valid and supplemental Invalid",
+    "route_prefix": "203.0.114.0/24",
+    "origin_as": "64501",
+    "rpki_result": "Valid",
+    "supplemental_result": "Invalid",
+    "action": "accept_log_conflict",
+    "reason": "authoritative RPKI Valid; supplemental conflict logged",
+    "rpki_evidence": "rpki-authoritative:203.0.114.0/24:maxlen=24:AS64501:priority=100",
+    "supplemental_evidence": "supplemental-local:203.0.114.0/24:maxlen=24:AS64599:priority=50"
+  },
+  {
+    "case_id": "valid_notfound",
+    "description": "RPKI Valid and supplemental NotFound",
+    "route_prefix": "203.0.115.0/24",
+    "origin_as": "64502",
+    "rpki_result": "Valid",
+    "supplemental_result": "NotFound",
+    "action": "accept",
+    "reason": "authoritative RPKI Valid",
+    "rpki_evidence": "rpki-authoritative:203.0.115.0/24:maxlen=24:AS64502:priority=100",
+    "supplemental_evidence": ""
+  },
+  {
+    "case_id": "invalid_valid",
+    "description": "RPKI Invalid and supplemental Valid",
+    "route_prefix": "198.51.100.0/24",
+    "origin_as": "64511",
+    "rpki_result": "Invalid",
+    "supplemental_result": "Valid",
+    "action": "reject",
+    "reason": "authoritative RPKI Invalid; lower-priority Valid blocked",
+    "rpki_evidence": "rpki-authoritative:198.51.100.0/24:maxlen=24:AS64510:priority=100",
+    "supplemental_evidence": "supplemental-local:198.51.100.0/24:maxlen=24:AS64511:priority=50"
+  },
+  {
+    "case_id": "invalid_invalid",
+    "description": "RPKI Invalid and supplemental Invalid",
+    "route_prefix": "198.51.101.0/24",
+    "origin_as": "64521",
+    "rpki_result": "Invalid",
+    "supplemental_result": "Invalid",
+    "action": "reject",
+    "reason": "authoritative RPKI Invalid",
+    "rpki_evidence": "rpki-authoritative:198.51.101.0/24:maxlen=24:AS64520:priority=100",
+    "supplemental_evidence": "supplemental-local:198.51.101.0/24:maxlen=24:AS64599:priority=50"
+  },
+  {
+    "case_id": "invalid_notfound",
+    "description": "RPKI Invalid and supplemental NotFound",
+    "route_prefix": "198.51.102.0/24",
+    "origin_as": "64531",
+    "rpki_result": "Invalid",
+    "supplemental_result": "NotFound",
+    "action": "reject",
+    "reason": "authoritative RPKI Invalid",
+    "rpki_evidence": "rpki-authoritative:198.51.102.0/24:maxlen=24:AS64530:priority=100",
+    "supplemental_evidence": ""
+  },
+  {
+    "case_id": "notfound_valid",
+    "description": "RPKI NotFound and supplemental Valid",
+    "route_prefix": "192.0.2.0/24",
+    "origin_as": "64540",
+    "rpki_result": "NotFound",
+    "supplemental_result": "Valid",
+    "action": "accept_monitor",
+    "reason": "RPKI NotFound; supplemental Valid used for local monitoring",
+    "rpki_evidence": "",
+    "supplemental_evidence": "supplemental-local:192.0.2.0/24:maxlen=24:AS64540:priority=50"
+  },
+  {
+    "case_id": "notfound_invalid",
+    "description": "RPKI NotFound and supplemental Invalid",
+    "route_prefix": "192.0.3.0/24",
+    "origin_as": "64550",
+    "rpki_result": "NotFound",
+    "supplemental_result": "Invalid",
+    "action": "deprefer_warn",
+    "reason": "RPKI NotFound; lower-priority supplemental Invalid is not a drop signal",
+    "rpki_evidence": "",
+    "supplemental_evidence": "supplemental-local:192.0.3.0/24:maxlen=24:AS64599:priority=50"
+  },
+  {
+    "case_id": "notfound_notfound",
+    "description": "RPKI NotFound and supplemental NotFound",
+    "route_prefix": "192.0.4.0/24",
+    "origin_as": "64560",
+    "rpki_result": "NotFound",
+    "supplemental_result": "NotFound",
+    "action": "normal_policy",
+    "reason": "no validation data matched",
+    "rpki_evidence": "",
+    "supplemental_evidence": ""
+  }
+]

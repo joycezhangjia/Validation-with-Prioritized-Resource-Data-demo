@@ -1,0 +1,10 @@
+case_id,description,prefix,origin_as
+valid_valid,RPKI Valid and supplemental Valid,203.0.113.0/24,64500
+valid_invalid,RPKI Valid and supplemental Invalid,203.0.114.0/24,64501
+valid_notfound,RPKI Valid and supplemental NotFound,203.0.115.0/24,64502
+invalid_valid,RPKI Invalid and supplemental Valid,198.51.100.0/24,64511
+invalid_invalid,RPKI Invalid and supplemental Invalid,198.51.101.0/24,64521
+invalid_notfound,RPKI Invalid and supplemental NotFound,198.51.102.0/24,64531
+notfound_valid,RPKI NotFound and supplemental Valid,192.0.2.0/24,64540
+notfound_invalid,RPKI NotFound and supplemental Invalid,192.0.3.0/24,64550
+notfound_notfound,RPKI NotFound and supplemental NotFound,192.0.4.0/24,64560
