@@ -16,7 +16,9 @@ uses existing OpenBGPD mechanisms:
 - `localpref`
 - `large-community`
 
-No RTR PDU field is modified in this model.
+No RTR PDU field is modified in this model.  Supplemental data is deliberately
+not loaded into the same `roa-set` as authoritative RPKI data, because current
+OpenBGPD merges all VRPs into one validation view and would lose source context.
 
 This is intentionally a source-separated local policy demo rather than a change
 to global RPKI authorization semantics.

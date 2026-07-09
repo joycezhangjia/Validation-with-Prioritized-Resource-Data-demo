@@ -147,7 +147,7 @@ def write_summary(path: Path, rows: list[dict[str, str]], counters: Counter[str]
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w") as f:
         f.write("# Model A Demo Results\n\n")
-        f.write("Model A keeps RTR payloads unchanged. Authoritative RPKI data produces the ordinary OVS result, while supplemental data is evaluated as a separated local input and mapped to local policy.\n\n")
+        f.write("Model A keeps RTR payloads unchanged. Authoritative RPKI data produces the ordinary OVS result, while supplemental data is evaluated as a separated local input and mapped to local policy. The experiment does not claim that current OpenBGPD exposes multiple independent OVS results; instead it demonstrates source-separated policy using ordinary OVS plus supplemental local input.\n\n")
         f.write("## Counters\n\n")
         for key in sorted(counters):
             f.write(f"- `{key}`: {counters[key]}\n")
@@ -169,6 +169,8 @@ def write_openbgpd_snippet(path: Path, supplemental: list[Assertion], rows: list
 # It does not change RTR payloads. Authoritative RPKI data should still be
 # loaded through the ordinary roa-set/RTR path and matched with `ovs`.
 # Supplemental data is represented as separate origin-sets used by local policy.
+# Do not load lower-priority supplemental assertions into the same roa-set if
+# the goal is to preserve source/priority context.
 
 {bgpd_origin_set("supplemental-valid-origins", supplemental)}
 

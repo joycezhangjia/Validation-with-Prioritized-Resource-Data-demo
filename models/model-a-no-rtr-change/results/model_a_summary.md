@@ -1,6 +1,6 @@
 # Model A Demo Results
 
-Model A keeps RTR payloads unchanged. Authoritative RPKI data produces the ordinary OVS result, while supplemental data is evaluated as a separated local input and mapped to local policy.
+Model A keeps RTR payloads unchanged. Authoritative RPKI data produces the ordinary OVS result, while supplemental data is evaluated as a separated local input and mapped to local policy. The experiment does not claim that current OpenBGPD exposes multiple independent OVS results; instead it demonstrates source-separated policy using ordinary OVS plus supplemental local input.
 
 ## Counters
 
