@@ -1,0 +1,2 @@
+Neighbor                   AS    MsgRcvd    MsgSent  OutQ Up/Down  State/PrfRcvd
+exabgp-model-a-injector 65001        129         38     0 00:04:52      9

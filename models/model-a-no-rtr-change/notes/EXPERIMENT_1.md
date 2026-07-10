@@ -46,6 +46,12 @@ existing policy primitives.
 - `results/model_a_results.csv`: per-route RPKI result, supplemental result,
   final action, and evidence.
 - `results/generated-openbgpd-policy.conf`: OpenBGPD policy snippet.
+- `live/results/bgpctl-summary.txt`: live peer summary.
+- `live/results/bgpctl-rib-in.txt`: all nine routes received from ExaBGP,
+  including the three authoritative RPKI Invalid cases.
+- `live/results/bgpctl-rib.txt`: accepted main RIB after policy.
+- `live/results/bgpctl-rib-detail.txt`: accepted routes with localpref and
+  large-community evidence.
 
 ## Interpretation
 
@@ -54,3 +60,28 @@ multiple independent OVS results. Instead, it shows a low-disruption deployment
 path using existing OVS plus separated local policy input. A router
 implementation that already supports multiple validation tables could implement
 the same Model A idea more directly.
+
+## Live OpenBGPD Result
+
+The live run starts OpenBGPD and ExaBGP on loopback.  ExaBGP announces nine
+routes covering the 3 x 3 matrix of RPKI states and supplemental states.
+
+Observed evidence:
+
+- `show summary` reports the ExaBGP neighbor established and 9 prefixes
+  received.
+- `show rib in` shows all nine input routes: 3 `ovs valid`, 3 `ovs invalid`,
+  and 3 `ovs not-found`.
+- `show rib` shows six accepted routes.  The three authoritative RPKI
+  `ovs invalid` routes are absent from the main RIB because of:
+  `deny quick from group "injector" ovs invalid`.
+- `192.0.3.0/24` is `ovs not-found` and supplemental-invalid.  It is accepted
+  with `localpref 50` and large community `65000:100:20`, demonstrating a
+  softer local action.
+- `203.0.114.0/24` is `ovs valid` and supplemental-invalid.  It is accepted
+  with large community `65000:100:30`, demonstrating conflict visibility
+  without overriding signed RPKI semantics.
+
+The live result therefore supports the Model A claim: no RTR payload change is
+required to demonstrate priority-safe local handling when authoritative RPKI
+validation and supplemental evidence are kept source-separated.

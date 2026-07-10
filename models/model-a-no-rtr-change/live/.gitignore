@@ -1,0 +1,6 @@
+logs/
+run/
+tools/
+results/bgpctl-rib-filtered*.txt
+results/bgpctl-rib-invalid.txt
+results/bgpctl-show-*.txt

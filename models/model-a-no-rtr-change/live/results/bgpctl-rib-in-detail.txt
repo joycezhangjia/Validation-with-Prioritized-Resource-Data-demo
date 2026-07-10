@@ -1,0 +1,54 @@
+
+BGP routing table entry for 192.0.2.0/24
+    65001 64540
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs not-found, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 192.0.3.0/24
+    65001 64550
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs not-found, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 192.0.4.0/24
+    65001 64560
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs not-found, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 198.51.100.0/24
+    65001 64511
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs invalid, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 198.51.101.0/24
+    65001 64521
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs invalid, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 198.51.102.0/24
+    65001 64531
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs invalid, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 203.0.113.0/24
+    65001 64500
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs valid, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 203.0.114.0/24
+    65001 64501
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs valid, avs unknown, external
+    Last update: 00:04:52 ago
+
+BGP routing table entry for 203.0.115.0/24
+    65001 64502
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-model-a-injector (127.0.0.2)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs valid, avs unknown, external
+    Last update: 00:04:52 ago

@@ -1,0 +1,112 @@
+diff --git a/src/bgpd/bgpd.c b/src/bgpd/bgpd.c
+--- a/src/bgpd/bgpd.c
++++ b/src/bgpd/bgpd.c
+@@ -231,7 +231,8 @@ main(int argc, char *argv[])
+ 		/* NOTREACHED */
+ 	}
+ 
+-	if (geteuid())
++	if (geteuid() &&
++	    getenv("BGPD_DEMO_NO_ROOT") == NULL)
+ 		errx(1, "need root privileges");
+ 
+ 	if (getpwnam(BGPD_USER) == NULL)
+diff --git a/src/bgpd/rde.c b/src/bgpd/rde.c
+--- a/src/bgpd/rde.c
++++ b/src/bgpd/rde.c
+@@ -178,18 +178,20 @@ rde_main(int debug, int verbose)
+ 	if ((pw = getpwnam(BGPD_USER)) == NULL)
+ 		fatal("getpwnam");
+ 
+-	if (chroot(pw->pw_dir) == -1)
+-		fatal("chroot");
+-	if (chdir("/") == -1)
+-		fatal("chdir(\"/\")");
++	if (geteuid() == 0) {
++		if (chroot(pw->pw_dir) == -1)
++			fatal("chroot");
++		if (chdir("/") == -1)
++			fatal("chdir(\"/\")");
++	}
+ 
+ 	setproctitle("route decision engine");
+ 
+-	if (setgroups(1, &pw->pw_gid) ||
+-	    setresgid(pw->pw_gid, pw->pw_gid, pw->pw_gid) ||
+-	    setresuid(pw->pw_uid, pw->pw_uid, pw->pw_uid))
+-		fatal("can't drop privileges");
++	if (geteuid() == 0) {
++		if (setgroups(1, &pw->pw_gid) ||
++		    setresgid(pw->pw_gid, pw->pw_gid, pw->pw_gid) ||
++		    setresuid(pw->pw_uid, pw->pw_uid, pw->pw_uid))
++			fatal("can't drop privileges");
++	}
+ 
+ 	if (pledge("stdio recvfd", NULL) == -1)
+ 		fatal("pledge");
+diff --git a/src/bgpd/rtr.c b/src/bgpd/rtr.c
+--- a/src/bgpd/rtr.c
++++ b/src/bgpd/rtr.c
+@@ -195,18 +195,20 @@ rtr_main(int debug, int verbose)
+ 	if ((pw = getpwnam(BGPD_USER)) == NULL)
+ 		fatal("getpwnam");
+ 
+-	if (chroot(pw->pw_dir) == -1)
+-		fatal("chroot");
+-	if (chdir("/") == -1)
+-		fatal("chdir(\"/\")");
++	if (geteuid() == 0) {
++		if (chroot(pw->pw_dir) == -1)
++			fatal("chroot");
++		if (chdir("/") == -1)
++			fatal("chdir(\"/\")");
++	}
+ 
+ 	setproctitle("rtr engine");
+ 
+-	if (setgroups(1, &pw->pw_gid) ||
+-	    setresgid(pw->pw_gid, pw->pw_gid, pw->pw_gid) ||
+-	    setresuid(pw->pw_uid, pw->pw_uid, pw->pw_uid))
+-		fatal("can't drop privileges");
++	if (geteuid() == 0) {
++		if (setgroups(1, &pw->pw_gid) ||
++		    setresgid(pw->pw_gid, pw->pw_gid, pw->pw_gid) ||
++		    setresuid(pw->pw_uid, pw->pw_uid, pw->pw_uid))
++			fatal("can't drop privileges");
++	}
+ 
+ 	if (pledge("stdio recvfd", NULL) == -1)
+ 		fatal("pledge");
+diff --git a/src/bgpd/session.c b/src/bgpd/session.c
+--- a/src/bgpd/session.c
++++ b/src/bgpd/session.c
+@@ -194,18 +194,20 @@ session_main(int debug, int verbose)
+ 	if ((pw = getpwnam(BGPD_USER)) == NULL)
+ 		fatal(NULL);
+ 
+-	if (chroot(pw->pw_dir) == -1)
+-		fatal("chroot");
+-	if (chdir("/") == -1)
+-		fatal("chdir(\"/\")");
++	if (geteuid() == 0) {
++		if (chroot(pw->pw_dir) == -1)
++			fatal("chroot");
++		if (chdir("/") == -1)
++			fatal("chdir(\"/\")");
++	}
+ 
+ 	setproctitle("session engine");
+ 
+-	if (setgroups(1, &pw->pw_gid) ||
+-	    setresgid(pw->pw_gid, pw->pw_gid, pw->pw_gid) ||
+-	    setresuid(pw->pw_uid, pw->pw_uid, pw->pw_uid))
+-		fatal("can't drop privileges");
++	if (geteuid() == 0) {
++		if (setgroups(1, &pw->pw_gid) ||
++		    setresgid(pw->pw_gid, pw->pw_gid, pw->pw_gid) ||
++		    setresuid(pw->pw_uid, pw->pw_uid, pw->pw_uid))
++			fatal("can't drop privileges");
++	}
+ 
+ 	if (pledge("stdio inet recvfd", NULL) == -1)
+ 		fatal("pledge");
