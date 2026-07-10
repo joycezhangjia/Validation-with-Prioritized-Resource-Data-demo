@@ -1,0 +1,2 @@
+Neighbor                   AS    MsgRcvd    MsgSent  OutQ Up/Down  State/PrfRcvd
+exabgp-rtr-small-inject 65001          8          2     0 00:00:06      5

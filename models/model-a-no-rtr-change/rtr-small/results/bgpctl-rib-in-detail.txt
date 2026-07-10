@@ -1,0 +1,30 @@
+
+BGP routing table entry for 1.0.0.0/24
+    65001 13335
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-rtr-small-injector (127.0.0.3)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs valid, avs unknown, external
+    Last update: 00:00:06 ago
+
+BGP routing table entry for 1.0.4.0/24
+    65001 38804
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-rtr-small-injector (127.0.0.3)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs invalid, avs unknown, external
+    Last update: 00:00:06 ago
+
+BGP routing table entry for 1.0.5.0/24
+    65001 64599
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-rtr-small-injector (127.0.0.3)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs invalid, avs unknown, external
+    Last update: 00:00:06 ago
+
+BGP routing table entry for 1.0.6.0/24
+    65001 38803
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-rtr-small-injector (127.0.0.3)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs valid, avs unknown, external
+    Last update: 00:00:06 ago
+
+BGP routing table entry for 1.0.8.0/24
+    65001 64550
+    Nexthop 127.0.0.1 (via 127.0.0.1) Neighbor exabgp-rtr-small-injector (127.0.0.3)
+    Origin IGP, metric 0, localpref 100, weight 0, ovs not-found, avs unknown, external
+    Last update: 00:00:06 ago
