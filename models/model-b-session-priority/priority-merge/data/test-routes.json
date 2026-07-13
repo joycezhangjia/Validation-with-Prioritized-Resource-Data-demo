@@ -1,0 +1,40 @@
+{
+  "routes": [
+    {
+      "id": "r1",
+      "prefix": "10.0.1.0/24",
+      "origin_as": 65010,
+      "description": "L1 valid"
+    },
+    {
+      "id": "r2",
+      "prefix": "10.0.2.0/24",
+      "origin_as": 65021,
+      "description": "L1 invalid: high-priority deny"
+    },
+    {
+      "id": "r3",
+      "prefix": "10.0.3.0/24",
+      "origin_as": 65099,
+      "description": "L1 invalid suppresses lower-priority local valid evidence"
+    },
+    {
+      "id": "r4",
+      "prefix": "10.0.4.0/24",
+      "origin_as": 65041,
+      "description": "L1 not-found, L2 invalid: lower localpref"
+    },
+    {
+      "id": "r5",
+      "prefix": "10.0.5.0/24",
+      "origin_as": 65050,
+      "description": "L2 valid suppresses lower-priority AI invalid evidence"
+    },
+    {
+      "id": "r6",
+      "prefix": "10.0.6.0/24",
+      "origin_as": 65061,
+      "description": "L1/L2 not-found, L3 invalid: tag and log"
+    }
+  ]
+}
