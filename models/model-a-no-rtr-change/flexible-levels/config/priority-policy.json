@@ -1,0 +1,50 @@
+{
+  "router": {
+    "asn": 65000,
+    "router_id": "127.0.0.1",
+    "listen": "127.0.0.1",
+    "bgp_port": 1181,
+    "socket": "/home/zj/prioritized-validation/demo/models/model-a-no-rtr-change/flexible-levels/run/bgpd.sock"
+  },
+  "injector": {
+    "asn": 65001,
+    "router_id": "127.0.0.4"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "name": "rpki",
+      "source": "../data/level1-rpki.json",
+      "input": "rtr",
+      "rtr": {
+        "host": "127.0.0.1",
+        "port": 8324,
+        "description": "level1-rpki"
+      },
+      "on_invalid": {
+        "action": "deny"
+      }
+    },
+    {
+      "level": 2,
+      "name": "local-supplemental",
+      "source": "../data/level2-local.json",
+      "input": "origin-set",
+      "on_invalid": {
+        "action": "set-localpref",
+        "localpref": 50
+      }
+    },
+    {
+      "level": 3,
+      "name": "ai-supplemental",
+      "source": "../data/level3-ai.json",
+      "input": "origin-set",
+      "on_invalid": {
+        "action": "set-large-community",
+        "large_community": "65001:100:3"
+      }
+    }
+  ],
+  "test_routes": "../data/test-routes.json"
+}

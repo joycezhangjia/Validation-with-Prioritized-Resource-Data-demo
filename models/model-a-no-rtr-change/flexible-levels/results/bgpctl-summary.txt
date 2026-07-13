@@ -1,0 +1,2 @@
+Neighbor                   AS    MsgRcvd    MsgSent  OutQ Up/Down  State/PrfRcvd
+exabgp-flexible-levels  65001          9          2     0 00:00:06      6

@@ -1,0 +1,8 @@
+RTR neighbor is 127.0.0.1, port 8324
+ State: established
+ Description: level1-rpki
+ Version: 1 min 0 Session ID: 67 Serial #: 1
+ Refresh: 3600, Retry: 600, Expire: 7200
+
+  RTR RefreshTimer     due in 00:59:47
+  RTR ExpireTimer      due in 01:59:47

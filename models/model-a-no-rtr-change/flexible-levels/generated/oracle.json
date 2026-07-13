@@ -1,0 +1,118 @@
+[
+  {
+    "id": "l1-valid",
+    "prefix": "10.0.1.0/24",
+    "origin_as": 65010,
+    "description": "L1 RPKI validates the route",
+    "results": [
+      {
+        "level": 1,
+        "name": "rpki",
+        "result": "valid"
+      }
+    ],
+    "final_level": 1,
+    "final_result": "valid",
+    "final_action": "allow"
+  },
+  {
+    "id": "l1-invalid",
+    "prefix": "10.0.2.0/24",
+    "origin_as": 65021,
+    "description": "L1 RPKI invalid, final action deny",
+    "results": [
+      {
+        "level": 1,
+        "name": "rpki",
+        "result": "invalid"
+      }
+    ],
+    "final_level": 1,
+    "final_result": "invalid",
+    "final_action": "deny"
+  },
+  {
+    "id": "l1-invalid-l2-valid",
+    "prefix": "10.0.3.0/24",
+    "origin_as": 65099,
+    "description": "L1 invalid wins even though L2 says valid",
+    "results": [
+      {
+        "level": 1,
+        "name": "rpki",
+        "result": "invalid"
+      }
+    ],
+    "final_level": 1,
+    "final_result": "invalid",
+    "final_action": "deny"
+  },
+  {
+    "id": "l2-invalid",
+    "prefix": "10.0.4.0/24",
+    "origin_as": 65041,
+    "description": "L1 not-found, L2 invalid, final action set localpref 50",
+    "results": [
+      {
+        "level": 1,
+        "name": "rpki",
+        "result": "not-found"
+      },
+      {
+        "level": 2,
+        "name": "local-supplemental",
+        "result": "invalid"
+      }
+    ],
+    "final_level": 2,
+    "final_result": "invalid",
+    "final_action": "set-localpref"
+  },
+  {
+    "id": "l2-valid-l3-invalid",
+    "prefix": "10.0.5.0/24",
+    "origin_as": 65050,
+    "description": "L2 valid prevents lower-priority L3 invalid from changing the route",
+    "results": [
+      {
+        "level": 1,
+        "name": "rpki",
+        "result": "not-found"
+      },
+      {
+        "level": 2,
+        "name": "local-supplemental",
+        "result": "valid"
+      }
+    ],
+    "final_level": 2,
+    "final_result": "valid",
+    "final_action": "allow"
+  },
+  {
+    "id": "l3-invalid",
+    "prefix": "10.0.6.0/24",
+    "origin_as": 65061,
+    "description": "L1 and L2 not-found, L3 invalid, final action set community",
+    "results": [
+      {
+        "level": 1,
+        "name": "rpki",
+        "result": "not-found"
+      },
+      {
+        "level": 2,
+        "name": "local-supplemental",
+        "result": "not-found"
+      },
+      {
+        "level": 3,
+        "name": "ai-supplemental",
+        "result": "invalid"
+      }
+    ],
+    "final_level": 3,
+    "final_result": "invalid",
+    "final_action": "set-large-community"
+  }
+]

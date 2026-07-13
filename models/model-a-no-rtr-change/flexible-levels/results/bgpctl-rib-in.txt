@@ -1,0 +1,13 @@
+flags: * = Valid, > = Selected, I = via IBGP, A = Announced,
+       S = Stale, E = Error, F = Filtered, L = Leaked
+origin validation state: N = not-found, V = valid, ! = invalid
+aspa validation state: ? = unknown, V = valid, ! = invalid
+origin: i = IGP, e = EGP, ? = Incomplete
+
+flags  vs destination          gateway          lpref   med aspath origin
+      V-? 10.0.1.0/24          127.0.0.1         100     0 65001 65010 i
+      !-? 10.0.2.0/24          127.0.0.1         100     0 65001 65021 i
+      !-? 10.0.3.0/24          127.0.0.1         100     0 65001 65099 i
+      N-? 10.0.4.0/24          127.0.0.1         100     0 65001 65041 i
+      N-? 10.0.5.0/24          127.0.0.1         100     0 65001 65050 i
+      N-? 10.0.6.0/24          127.0.0.1         100     0 65001 65061 i

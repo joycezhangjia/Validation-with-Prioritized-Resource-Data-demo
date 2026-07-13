@@ -1,0 +1,40 @@
+{
+  "routes": [
+    {
+      "id": "l1-valid",
+      "prefix": "10.0.1.0/24",
+      "origin_as": 65010,
+      "description": "L1 RPKI validates the route"
+    },
+    {
+      "id": "l1-invalid",
+      "prefix": "10.0.2.0/24",
+      "origin_as": 65021,
+      "description": "L1 RPKI invalid, final action deny"
+    },
+    {
+      "id": "l1-invalid-l2-valid",
+      "prefix": "10.0.3.0/24",
+      "origin_as": 65099,
+      "description": "L1 invalid wins even though L2 says valid"
+    },
+    {
+      "id": "l2-invalid",
+      "prefix": "10.0.4.0/24",
+      "origin_as": 65041,
+      "description": "L1 not-found, L2 invalid, final action set localpref 50"
+    },
+    {
+      "id": "l2-valid-l3-invalid",
+      "prefix": "10.0.5.0/24",
+      "origin_as": 65050,
+      "description": "L2 valid prevents lower-priority L3 invalid from changing the route"
+    },
+    {
+      "id": "l3-invalid",
+      "prefix": "10.0.6.0/24",
+      "origin_as": 65061,
+      "description": "L1 and L2 not-found, L3 invalid, final action set community"
+    }
+  ]
+}
