@@ -3,7 +3,8 @@
 
 The server reads a CRO/ROA JSON file with a top-level "roas" list and serves
 those records as RFC 8210-style IPv4 Prefix PDUs.  It is intentionally small:
-Reset Query and Serial Query both receive a full snapshot.
+Reset Query receives a full snapshot; Serial Query receives either an empty
+no-change response or a full snapshot when the serial differs.
 """
 
 import argparse
@@ -110,6 +111,10 @@ def send_snapshot(conn, version, session_id, serial, vrps):
     conn.sendall(b"".join(parts))
 
 
+def send_no_change(conn, version, session_id, serial):
+    conn.sendall(cache_response(version, session_id) + end_of_data(version, session_id, serial))
+
+
 def serve(args):
     vrps = load_vrps(args.json)
     session_id = args.session_id
@@ -138,10 +143,20 @@ def serve(args):
                         f"received pdu type={pdu_type} version={version} length={length}",
                         flush=True,
                     )
-                    if pdu_type in (RESET_QUERY, SERIAL_QUERY):
-                        send_snapshot(conn, version, session_id, serial, vrps)
-                    else:
-                        conn.sendall(cache_reset(version))
+                    try:
+                        if pdu_type == RESET_QUERY:
+                            send_snapshot(conn, version, session_id, serial, vrps)
+                        elif pdu_type == SERIAL_QUERY:
+                            requested_serial = struct.unpack("!I", payload)[0] if len(payload) == 4 else None
+                            if requested_serial == serial:
+                                send_no_change(conn, version, session_id, serial)
+                            else:
+                                send_snapshot(conn, version, session_id, serial, vrps)
+                        else:
+                            conn.sendall(cache_reset(version))
+                    except BrokenPipeError:
+                        print("client disconnected during send", flush=True)
+                        break
                     time.sleep(0.1)
 
 
