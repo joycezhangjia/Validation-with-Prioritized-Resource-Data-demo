@@ -1,0 +1,20 @@
+{
+  "description": "Medium-priority operator/local supplemental data",
+  "roas": [
+    {
+      "prefix": "10.0.3.0/24",
+      "maxLength": 24,
+      "asn": "AS65099"
+    },
+    {
+      "prefix": "10.0.4.0/24",
+      "maxLength": 24,
+      "asn": "AS65040"
+    },
+    {
+      "prefix": "10.0.5.0/24",
+      "maxLength": 24,
+      "asn": "AS65050"
+    }
+  ]
+}

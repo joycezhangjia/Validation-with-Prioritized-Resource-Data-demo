@@ -1,0 +1,15 @@
+{
+  "description": "Low-priority inferred supplemental data",
+  "roas": [
+    {
+      "prefix": "10.0.5.0/24",
+      "maxLength": 24,
+      "asn": "AS65051"
+    },
+    {
+      "prefix": "10.0.6.0/24",
+      "maxLength": 24,
+      "asn": "AS65060"
+    }
+  ]
+}

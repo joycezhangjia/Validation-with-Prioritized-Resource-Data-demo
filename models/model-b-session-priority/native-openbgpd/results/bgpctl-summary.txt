@@ -1,0 +1,2 @@
+Neighbor                   AS    MsgRcvd    MsgSent  OutQ Up/Down  State/PrfRcvd
+exabgp-native-model-b   65001          9          2     0 00:00:04      6
