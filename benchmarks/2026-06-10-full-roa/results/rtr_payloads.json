@@ -1,5 +1,5 @@
 {
-  "build_elapsed_sec": 21.613816123455763,
+  "build_elapsed_sec": 21.476260278373957,
   "files": {
     "roa_standard": {
       "path": "generated/rtr-payloads/roa-standard.bin",
@@ -7,7 +7,7 @@
       "ipv4": 722421,
       "ipv6": 219525,
       "bytes": 21473220,
-      "elapsed_sec": 6.702945880591869
+      "elapsed_sec": 6.672867387533188
     },
     "model_b_l2": {
       "path": "generated/rtr-payloads/model-b-level2-standard.bin",
@@ -15,7 +15,7 @@
       "ipv4": 201145,
       "ipv6": 48855,
       "bytes": 5586260,
-      "elapsed_sec": 1.7536397986114025
+      "elapsed_sec": 1.7400779351592064
     },
     "model_b_l3": {
       "path": "generated/rtr-payloads/model-b-level3-standard.bin",
@@ -23,7 +23,7 @@
       "ipv4": 201145,
       "ipv6": 48855,
       "bytes": 5586260,
-      "elapsed_sec": 1.7745582722127438
+      "elapsed_sec": 1.7516492307186127
     },
     "model_c": {
       "path": "generated/rtr-payloads/model-c-priority-metadata.bin",
@@ -31,7 +31,7 @@
       "ipv4": 1124711,
       "ipv6": 317235,
       "bytes": 32645740,
-      "elapsed_sec": 10.286995142698288
+      "elapsed_sec": 10.191457115113735
     }
   },
   "model_payload_bytes": {

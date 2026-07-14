@@ -8,7 +8,7 @@ repository.
 
 - Route sample: 250,000 unique routes from the 2026-06-10 BGP RIB.
 - Level 1: all 941,946 ROA VRPs available on 2026-06-10.
-- Level 2: 250,000 CRO/local supplemental records.
+- Level 2: 250,000 operator-supplied supplemental records.
 - Level 3: 250,000 IRR-derived supplemental records.
 - AFI mix for routes and both supplemental samples: 201,145 IPv4 and 48,855
   IPv6 records.
@@ -53,8 +53,8 @@ semantics and is not a packet-forwarding throughput measurement.
 |---|---:|---:|---:|---:|
 | Validation records | 941,946 | 1,441,946 | 1,441,946 | 1,441,946 |
 | Config + RTR payload | 21.47 MB | 38.09 MB | 32.65 MB | 32.65 MB |
-| End-to-end median | 11.98 s | 17.51 s | 16.45 s | 16.39 s |
-| Route lookup median | 2.12 s | 3.36 s | 2.31 s | 2.30 s |
+| End-to-end median | 12.00 s | 17.50 s | 16.36 s | 16.41 s |
+| ROV lookup for 250k routes | 2.12 s | 3.34 s | 2.30 s | 2.30 s |
 | Peak simulation RSS | 490 MiB | 684 MiB | 643 MiB | 643 MiB |
 
 All A/B/C runs produced identical validation states, decisive priorities, and
@@ -67,3 +67,8 @@ See [`results/full-roa-analysis.md`](results/full-roa-analysis.md) for the
 complete method, tables, figures, interpretation, and experimental boundaries.
 Raw timing repetitions are retained in `results/config_parse_runs.jsonl` and
 `results/validation_runs.jsonl`.
+
+`End-to-end median` includes loading the input files, building validation
+indexes, and validating the route sample. `ROV lookup` is the validation-only
+portion after loading and index construction; it is not BGP convergence or
+packet-forwarding throughput.

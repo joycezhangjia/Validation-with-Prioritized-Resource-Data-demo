@@ -16,7 +16,7 @@ Raw sampled data is stored under `raw/`:
 
 - `bgp_routes.tsv`: IPv4 BGP routes, `prefix asn`.
 - `roa.tsv`: IPv4 ROA VRPs, `prefix maxLength asn`, used as L1.
-- `cro.tsv`: IPv4 CRO/local supplemental VRPs, used as L2.
+- `operator-supplemental.tsv`: IPv4 operator-supplied supplemental VRPs, used as L2.
 - `irr.tsv`: IPv4 IRR-derived VRPs, used as L3.
 
 The first run uses IPv4 only because the current mock RTR payload scripts in the
@@ -41,4 +41,3 @@ For each scale point:
 - Model B: RTR payload is unchanged; priority is configured per local RTR
   session on the router.
 - Model C: priority is carried per VRP in RTR Prefix PDU metadata.
-

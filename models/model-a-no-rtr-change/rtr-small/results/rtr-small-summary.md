@@ -4,7 +4,7 @@
 
 Authoritative data source:
 
-`/home/zj/prioritized-validation/cro_initial.json`
+An operator-supplied VRP JSON file
 
 The mock RTR cache loaded four IPv4 VRPs:
 

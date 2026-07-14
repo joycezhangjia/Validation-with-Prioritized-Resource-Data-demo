@@ -75,7 +75,7 @@ def origin_set(name, vrps):
 
 def generate_configs(size):
     rows_l1 = dedupe_vrps(read_lines(RAW / "roa.tsv", size))
-    rows_l2 = dedupe_vrps(read_lines(RAW / "cro.tsv", size))
+    rows_l2 = dedupe_vrps(read_lines(RAW / "operator-supplemental.tsv", size))
     rows_l3 = dedupe_vrps(read_lines(RAW / "irr.tsv", size))
 
     out = GENERATED / f"size-{size}"
@@ -185,7 +185,7 @@ def ipv4_pdu(prefix, max_length, asn, priority=0):
 def build_rtr_payloads(size):
     start = time.perf_counter()
     rows_l1 = dedupe_vrps(read_lines(RAW / "roa.tsv", size))
-    rows_l2 = dedupe_vrps(read_lines(RAW / "cro.tsv", size))
+    rows_l2 = dedupe_vrps(read_lines(RAW / "operator-supplemental.tsv", size))
     rows_l3 = dedupe_vrps(read_lines(RAW / "irr.tsv", size))
     out = GENERATED / f"size-{size}" / "rtr-payloads"
     out.mkdir(parents=True, exist_ok=True)
@@ -328,7 +328,7 @@ def simulate(size, model):
     start = time.perf_counter()
     routes = dedupe_routes(read_lines(RAW / "bgp_routes.tsv", size))
     l1 = dedupe_vrps(read_lines(RAW / "roa.tsv", size))
-    l2 = dedupe_vrps(read_lines(RAW / "cro.tsv", size))
+    l2 = dedupe_vrps(read_lines(RAW / "operator-supplemental.tsv", size))
     l3 = dedupe_vrps(read_lines(RAW / "irr.tsv", size))
 
     if model in {"a", "b"}:

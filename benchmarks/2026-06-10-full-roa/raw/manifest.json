@@ -5,7 +5,7 @@
   "sources": {
     "roa": "/mnt/demo/multi_source_data/2026-06-10/roa_data/2026-06-10-0000",
     "routes": "/mnt/demo/multi_source_data/2026-06-10/bgp_route/checklog/total/total-json-20260610-nopch.json",
-    "cro": "/mnt/demo/multi_source_data/2026-06-10/cro_data/cro_mdis_2026-06-10",
+    "operator_supplemental": "operator-supplied validation input on the read-only source host",
     "irr4": "/mnt/demo/multi_source_data/2026-06-10/irr_data/irr-route-total-2026-06-10",
     "irr6": "/mnt/demo/multi_source_data/2026-06-10/irr_data/irr-route6-total-2026-06-10"
   },
@@ -29,9 +29,9 @@
     "ipv4": 722421,
     "ipv6": 219525
   },
-  "cro": {
-    "source": "/mnt/demo/multi_source_data/2026-06-10/cro_data/cro_mdis_2026-06-10",
-    "output": "cro.tsv",
+  "operator_supplemental": {
+    "source": "operator-supplied validation input on the read-only source host",
+    "output": "operator-supplemental.tsv",
     "input_records_read": 1060992,
     "selected_unique_records": 250000,
     "duplicates_skipped": 0,

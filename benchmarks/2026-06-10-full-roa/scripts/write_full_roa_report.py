@@ -113,7 +113,7 @@ def plot_performance(rows: dict[str, dict]) -> None:
     fig.text(
         0.5,
         -0.01,
-        "250,000 routes; R uses 941,946 ROA VRPs; A/B/C add 250,000 CRO and 250,000 IRR-derived records. Median of 3 runs.",
+        "250,000 routes; R uses 941,946 ROA VRPs; A/B/C add 250,000 operator-supplied and 250,000 IRR-derived records. Median of 3 runs.",
         ha="center",
         fontsize=9,
         color="#596273",
@@ -190,7 +190,7 @@ Data date: **2026-06-10**.
 
 - BGP routes: **250,000** unique routes (**201,145 IPv4**, **48,855 IPv6**).
 - L1 authoritative input: **941,946** ROA VRPs (**722,421 IPv4**, **219,525 IPv6**).
-- L2 supplemental input: **250,000** CRO records, sampled to the route AFI mix.
+- L2 supplemental input: **250,000** operator-supplied records, sampled to the route AFI mix.
 - L3 supplemental input: **250,000** IRR-derived records, sampled to the route AFI mix.
 - Repetitions: **3** independent processes per model; tables below use median wall time and maximum observed RSS.
 
@@ -217,7 +217,7 @@ Model B assigns priority from local RTR-session configuration. Model C obtains t
 | RTR payload | {rows['R']['rtr_payload_bytes']/1_000_000:.2f} MB | {rows['A']['rtr_payload_bytes']/1_000_000:.2f} MB | {rows['B']['rtr_payload_bytes']/1_000_000:.2f} MB | {rows['C']['rtr_payload_bytes']/1_000_000:.2f} MB |
 | Config + payload | {rows['R']['config_plus_payload_bytes']/1_000_000:.2f} MB | {rows['A']['config_plus_payload_bytes']/1_000_000:.2f} MB | {rows['B']['config_plus_payload_bytes']/1_000_000:.2f} MB | {rows['C']['config_plus_payload_bytes']/1_000_000:.2f} MB |
 | End-to-end simulation median | {rows['R']['simulation_wall_median_sec']:.2f} s | {rows['A']['simulation_wall_median_sec']:.2f} s | {rows['B']['simulation_wall_median_sec']:.2f} s | {rows['C']['simulation_wall_median_sec']:.2f} s |
-| Route lookup median | {rows['R']['lookup_median_sec']:.2f} s | {rows['A']['lookup_median_sec']:.2f} s | {rows['B']['lookup_median_sec']:.2f} s | {rows['C']['lookup_median_sec']:.2f} s |
+| ROV lookup for 250k routes | {rows['R']['lookup_median_sec']:.2f} s | {rows['A']['lookup_median_sec']:.2f} s | {rows['B']['lookup_median_sec']:.2f} s | {rows['C']['lookup_median_sec']:.2f} s |
 | Peak simulation RSS | {rows['R']['simulation_peak_rss_kb']/1024:.0f} MiB | {rows['A']['simulation_peak_rss_kb']/1024:.0f} MiB | {rows['B']['simulation_peak_rss_kb']/1024:.0f} MiB | {rows['C']['simulation_peak_rss_kb']/1024:.0f} MiB |
 
 ![Performance comparison](../../../docs/images/full-roa-performance.png)
@@ -246,6 +246,8 @@ Model B assigns priority from local RTR-session configuration. Model C obtains t
 3. **Costs move between components.** Model A keeps RTR and native ROV unchanged but creates a {rows['A']['config_bytes']/1_000_000:.2f} MB policy configuration. Model B keeps RTR unchanged and uses three sessions. Model C returns to one session but requires metadata support at both ends.
 4. **Merged lookup avoids repeated table walks.** Model B's lookup median is {b_lookup_improvement:.1f}% lower than Model A's in this Python scale harness. B and C are nearly identical because they share the same post-ingestion representation.
 5. **The added data volume matters when reading runtime.** A/B/C ingest {record_overhead:.1f}% more validation records than the ROA-only baseline. Their end-to-end overhead is therefore not a pure cost of the priority field.
+
+`End-to-end simulation` includes input loading, index construction, and route validation. `ROV lookup` isolates validation of the 250,000 routes after loading and index construction.
 
 ## Boundaries
 

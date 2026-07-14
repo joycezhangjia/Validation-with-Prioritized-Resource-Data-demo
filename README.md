@@ -9,6 +9,13 @@ The project implements three deployment models on an OpenBGPD prototype,
 checks all three against the same six-route live test, and compares them with a
 current ROA-only RPKI baseline using IPv4 and IPv6 data from 2026-06-10.
 
+The experiments establish two complementary results. First, all three models
+produce the same priority-safe route decisions in a live OpenBGPD test. Second,
+the full-scale replay shows where each architecture pays its cost: Model A keeps
+RTR and native ROV unchanged but grows source-separated configuration; Model B
+keeps RTR unchanged but adds router-side session priority and merge logic; Model
+C returns to one mixed-priority RTR session but requires protocol metadata.
+
 > The source-to-priority and priority-to-action mappings are operator policy.
 > The demo uses RPKI-like, local supplemental, and AI/IRR-like inputs as a
 > concrete example; it does not hard-code a particular source to a particular
@@ -183,7 +190,7 @@ The final scale experiment uses read-only source data dated 2026-06-10:
 
 - 250,000 unique BGP routes: 201,145 IPv4 and 48,855 IPv6.
 - All 941,946 ROA VRPs: 722,421 IPv4 and 219,525 IPv6.
-- 250,000 CRO/local supplemental records.
+- 250,000 operator-supplied supplemental records.
 - 250,000 IRR-derived supplemental records.
 - Three independent timed processes per model; reported time is the median and
   memory is the maximum observed RSS.
@@ -201,17 +208,21 @@ builds standard or metadata-bearing RTR payloads, and performs an offline
 | Metric | ROA-only (R) | Model A | Model B | Model C |
 | --- | ---: | ---: | ---: | ---: |
 | Validation records | 941,946 | 1,441,946 | 1,441,946 | 1,441,946 |
-| OpenBGPD config | 448 B | 16.61 MB | 781 B | 632 B |
-| `bgpd -n` parse median | 0.0042 s | 1.035 s | 0.0046 s | 0.0045 s |
+| OpenBGPD config | 448 B | 16.61 MB | 786 B | 632 B |
+| `bgpd -n` parse median | 0.0040 s | 1.019 s | 0.0042 s | 0.0038 s |
 | RTR payload | 21.47 MB | 21.47 MB | 32.65 MB | 32.65 MB |
 | Config + payload | 21.47 MB | 38.09 MB | 32.65 MB | 32.65 MB |
-| End-to-end simulation median | 11.98 s | 17.51 s | 16.45 s | 16.39 s |
-| Route lookup median | 2.12 s | 3.36 s | 2.31 s | 2.30 s |
+| End-to-end simulation median | 12.00 s | 17.50 s | 16.36 s | 16.41 s |
+| ROV lookup for 250k routes | 2.12 s | 3.34 s | 2.30 s | 2.30 s |
 | Peak simulation RSS | 490 MiB | 684 MiB | 643 MiB | 643 MiB |
 
 Models A/B/C ingest 53.1% more validation records than the ROA-only baseline.
-Their end-to-end times increase by 36.8% to 46.2%; this includes loading and
+Their end-to-end times increase by 36.3% to 45.8%; this includes loading and
 indexing the extra records and is not a pure cost of the priority field.
+The ROV lookup row isolates route validation after loading and index
+construction. It shows that Model A is the lowest-change option, not the
+fastest option: its source-separated lookups take 3.34 s, while the merged
+priority-aware representation used by B/C takes about 2.30 s.
 
 ![Full-ROA validation outcomes](docs/images/full-roa-validation-outcomes.png)
 
@@ -310,7 +321,8 @@ and standard shell utilities. See the model-specific READMEs and OpenBGPD's
 The generated reports are committed, but the large raw TSV samples and generated
 payload/config artifacts are intentionally ignored by Git.
 
-Place compatible files under `benchmarks/2026-06-10-full-roa/raw/` and run:
+Place `bgp_routes.tsv`, `roa-full.tsv`, `operator-supplemental.tsv`, and
+`irr.tsv` under `benchmarks/2026-06-10-full-roa/raw/` and run:
 
 ```sh
 python3 benchmarks/2026-06-10-full-roa/scripts/run_full_roa_benchmark.py run --repetitions 3

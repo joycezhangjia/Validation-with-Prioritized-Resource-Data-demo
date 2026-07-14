@@ -1,13 +1,12 @@
-# Small RTR Demo with `cro_initial.json`
+# Small RTR Demo with Operator-Supplied VRPs
 
-This experiment verifies Model A with a real RTR session, using
-`/home/zj/prioritized-validation/cro_initial.json` as the authoritative
-small-scale data source.
+This experiment verifies Model A with a real RTR session, using an
+operator-supplied JSON file as the authoritative small-scale data source.
 
 ## Data Path
 
-1. `scripts/mock_rtr_cache.py` reads `cro_initial.json`.
-2. The mock RTR cache serves the four CRO/ROA entries as IPv4 Prefix PDUs.
+1. `scripts/mock_rtr_cache.py` reads the operator-supplied JSON file.
+2. The mock RTR cache serves four VRP/ROA entries as IPv4 Prefix PDUs.
 3. OpenBGPD connects to the mock cache via `rtr 127.0.0.1 port 8323`.
 4. ExaBGP injects five synthetic BGP routes into OpenBGPD.
 
@@ -28,7 +27,8 @@ The authoritative data is not loaded through a local `roa-set` in this demo.
 From `/home/zj/prioritized-validation/demo`:
 
 ```sh
-models/model-a-no-rtr-change/rtr-small/scripts/start-mock-rtr.sh
+DATA=/path/to/operator-vrps.json \\
+  models/model-a-no-rtr-change/rtr-small/scripts/start-mock-rtr.sh
 models/model-a-no-rtr-change/rtr-small/scripts/start-bgpd.sh
 models/model-a-no-rtr-change/rtr-small/scripts/start-exabgp.sh
 sleep 8
@@ -43,10 +43,10 @@ models/model-a-no-rtr-change/rtr-small/scripts/stop-rtr-small.sh
 
 ## Observed Result
 
-The small RTR run succeeded with `cro_initial.json`:
+The small RTR run succeeded with the operator-supplied input:
 
 - `show rtr` reports the RTR neighbor `127.0.0.1:8323` as `established`.
-- The mock RTR cache loads 4 IPv4 VRPs from `cro_initial.json`.
+- The mock RTR cache loads 4 IPv4 VRPs from the configured JSON file.
 - ExaBGP injects 5 routes.
 - `show rib in` shows 5 received routes:
   - `1.0.0.0/24` as `ovs valid`;

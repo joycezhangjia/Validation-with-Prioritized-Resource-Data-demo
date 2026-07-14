@@ -2,7 +2,7 @@
 set -eu
 
 ROOT=${ROOT:-/home/zj/prioritized-validation/demo}
-DATA=${DATA:-/home/zj/prioritized-validation/cro_initial.json}
+DATA=${DATA:?Set DATA to an operator-supplied VRP JSON file before starting the mock RTR cache.}
 SMALL="$ROOT/models/model-a-no-rtr-change/rtr-small"
 
 cd "$ROOT"

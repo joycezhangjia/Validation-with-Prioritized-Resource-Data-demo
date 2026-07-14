@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Minimal RTR cache server for the Model A small-data demo.
 
-The server reads a CRO/ROA JSON file with a top-level "roas" list and serves
+The server reads a VRP/ROA JSON file with a top-level "roas" list and serves
 those records as RFC 8210-style IPv4 Prefix PDUs.  It is intentionally small:
 Reset Query receives a full snapshot; Serial Query receives either an empty
 no-change response or a full snapshot when the serial differs.

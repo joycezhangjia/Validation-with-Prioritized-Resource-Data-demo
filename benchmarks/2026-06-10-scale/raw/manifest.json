@@ -4,7 +4,7 @@
   "counts": {
     "bgp_routes": 250000,
     "roa": 250000,
-    "cro": 250000,
+    "operator_supplemental": 250000,
     "irr": 250000
   },
   "afi": "IPv4 only for this first benchmark",

@@ -18,7 +18,6 @@ BASE = f"/mnt/demo/multi_source_data/{DATE}"
 SOURCES = {
     "roa": f"{BASE}/roa_data/{DATE}-0000",
     "routes": f"{BASE}/bgp_route/checklog/total/total-json-20260610-nopch.json",
-    "cro": f"{BASE}/cro_data/cro_mdis_{DATE}",
     "irr4": f"{BASE}/irr_data/irr-route-total-{DATE}",
     "irr6": f"{BASE}/irr_data/irr-route6-total-{DATE}",
 }
@@ -257,6 +256,11 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=27355)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--sample-size", type=int, default=250_000)
+    parser.add_argument(
+        "--operator-supplemental-source",
+        required=True,
+        help="Path on the read-only source host for the operator-supplied validation input.",
+    )
     args = parser.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)
@@ -264,7 +268,10 @@ def main() -> None:
         "date": DATE,
         "method": "streamed over SSH; source host read only",
         "sample_size": args.sample_size,
-        "sources": SOURCES,
+        "sources": {
+            **SOURCES,
+            "operator_supplemental": "operator-supplied validation input",
+        },
     }
 
     manifest["routes"] = extract_routes(
@@ -275,11 +282,11 @@ def main() -> None:
     )
     route4 = manifest["routes"]["ipv4"]
     route6 = manifest["routes"]["ipv6"]
-    manifest["cro"] = extract_json_vrps_by_afi(
+    manifest["operator_supplemental"] = extract_json_vrps_by_afi(
         args.host,
         args.port,
-        SOURCES["cro"],
-        args.output / "cro.tsv",
+        args.operator_supplemental_source,
+        args.output / "operator-supplemental.tsv",
         route4,
         route6,
     )

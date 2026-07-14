@@ -97,7 +97,7 @@ def origin_set(name: str, vrps: list[tuple[str, int, int]]) -> str:
 
 def generate_configs() -> dict:
     GENERATED.mkdir(parents=True, exist_ok=True)
-    l2 = read_vrps(RAW / "cro.tsv")
+    l2 = read_vrps(RAW / "operator-supplemental.tsv")
     l3 = read_vrps(RAW / "irr.tsv")
 
     r = [base_config(GENERATED / "model-r.sock", 1380, "192.0.2.80")]
@@ -108,12 +108,12 @@ def generate_configs() -> dict:
 
     a = [base_config(GENERATED / "model-a.sock", 1381, "192.0.2.81")]
     a.append('rtr 127.0.0.1 {\n\tdescr "level1-rpki"\n\tport 9381\n}\n\n')
-    a.append(origin_set("level2-cro-supplemental", l2))
+    a.append(origin_set("level2-operator-supplemental", l2))
     a.append(origin_set("level3-irr-derived", l3))
     a.append(injector_config())
     a.append(
         """deny quick from group "injector" ovs invalid
-match from group "injector" ovs not-found origin-set "level2-cro-supplemental" set { localpref 50 }
+match from group "injector" ovs not-found origin-set "level2-operator-supplemental" set { localpref 50 }
 match from group "injector" ovs not-found origin-set "level3-irr-derived" set { large-community 65001:100:3 }
 allow from group "injector"
 """
@@ -123,7 +123,7 @@ allow from group "injector"
     b = [base_config(GENERATED / "model-b.sock", 1382, "192.0.2.82")]
     for description, port, priority in (
         ("level1-rpki", 9382, 100),
-        ("level2-cro-supplemental", 9383, 50),
+        ("level2-operator-supplemental", 9383, 50),
         ("level3-irr-derived", 9384, 10),
     ):
         b.append(
@@ -156,7 +156,7 @@ allow from group "injector"
         "date": raw_manifest["date"],
         "route_records": raw_manifest["routes"]["selected_unique_records"],
         "roa_records": raw_manifest["roa"]["selected_unique_records"],
-        "cro_records": raw_manifest["cro"]["selected_unique_records"],
+        "operator_supplemental_records": raw_manifest["operator_supplemental"]["selected_unique_records"],
         "irr_records": raw_manifest["irr"]["selected_unique_records"],
         "config_bytes": {
             model: (GENERATED / f"model-{model.lower()}.conf").stat().st_size for model in MODELS
@@ -221,7 +221,7 @@ def write_payload(path: Path, groups: list[tuple[list[tuple[str, int, int]], int
 def build_rtr_payloads() -> dict:
     start = time.perf_counter()
     l1 = read_vrps(RAW / "roa-full.tsv")
-    l2 = read_vrps(RAW / "cro.tsv")
+    l2 = read_vrps(RAW / "operator-supplemental.tsv")
     l3 = read_vrps(RAW / "irr.tsv")
     payload_dir = GENERATED / "rtr-payloads"
 
@@ -391,7 +391,7 @@ def simulate_worker(model: str) -> dict:
     load_start = time.perf_counter()
     routes = read_routes(RAW / "bgp_routes.tsv")
     l1 = read_vrps(RAW / "roa-full.tsv")
-    l2 = read_vrps(RAW / "cro.tsv") if model != "R" else []
+    l2 = read_vrps(RAW / "operator-supplemental.tsv") if model != "R" else []
     l3 = read_vrps(RAW / "irr.tsv") if model != "R" else []
     parsed_routes = [(ipaddress.ip_network(prefix, strict=False), origin) for prefix, origin in routes]
     load_sec = time.perf_counter() - load_start

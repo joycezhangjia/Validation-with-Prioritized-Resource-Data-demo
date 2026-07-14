@@ -6,7 +6,7 @@ Data date: **2026-06-10**.
 
 - BGP routes: **250,000** unique routes (**201,145 IPv4**, **48,855 IPv6**).
 - L1 authoritative input: **941,946** ROA VRPs (**722,421 IPv4**, **219,525 IPv6**).
-- L2 supplemental input: **250,000** CRO records, sampled to the route AFI mix.
+- L2 supplemental input: **250,000** operator-supplied records, sampled to the route AFI mix.
 - L3 supplemental input: **250,000** IRR-derived records, sampled to the route AFI mix.
 - Repetitions: **3** independent processes per model; tables below use median wall time and maximum observed RSS.
 
@@ -28,12 +28,12 @@ Model B assigns priority from local RTR-session configuration. Model C obtains t
 | Metric | ROA-only (R) | Model A | Model B | Model C |
 |---|---:|---:|---:|---:|
 | Validation records | 941,946 | 1,441,946 | 1,441,946 | 1,441,946 |
-| OpenBGPD config | 448 B | 16.61 MB | 781 B | 632 B |
-| `bgpd -n` parse median | 0.0042 s | 1.035 s | 0.0046 s | 0.0045 s |
+| OpenBGPD config | 448 B | 16.61 MB | 786 B | 632 B |
+| `bgpd -n` parse median | 0.0040 s | 1.019 s | 0.0042 s | 0.0038 s |
 | RTR payload | 21.47 MB | 21.47 MB | 32.65 MB | 32.65 MB |
 | Config + payload | 21.47 MB | 38.09 MB | 32.65 MB | 32.65 MB |
-| End-to-end simulation median | 11.98 s | 17.51 s | 16.45 s | 16.39 s |
-| Route lookup median | 2.12 s | 3.36 s | 2.31 s | 2.30 s |
+| End-to-end simulation median | 12.00 s | 17.50 s | 16.36 s | 16.41 s |
+| ROV lookup for 250k routes | 2.12 s | 3.34 s | 2.30 s | 2.30 s |
 | Peak simulation RSS | 490 MiB | 684 MiB | 643 MiB | 643 MiB |
 
 ![Performance comparison](../../../docs/images/full-roa-performance.png)
@@ -60,8 +60,10 @@ Model B assigns priority from local RTR-session configuration. Model C obtains t
 1. **The framework changes policy expressiveness, not signed RPKI authority.** The L1 result remains decisive. Lower levels only act when higher levels are NotFound.
 2. **The three deployment models are behaviorally equivalent in this test.** Live OpenBGPD tests and the scale assertion both produce the same actions for A/B/C.
 3. **Costs move between components.** Model A keeps RTR and native ROV unchanged but creates a 16.61 MB policy configuration. Model B keeps RTR unchanged and uses three sessions. Model C returns to one session but requires metadata support at both ends.
-4. **Merged lookup avoids repeated table walks.** Model B's lookup median is 31.3% lower than Model A's in this Python scale harness. B and C are nearly identical because they share the same post-ingestion representation.
+4. **Merged lookup avoids repeated table walks.** Model B's lookup median is 31.2% lower than Model A's in this Python scale harness. B and C are nearly identical because they share the same post-ingestion representation.
 5. **The added data volume matters when reading runtime.** A/B/C ingest 53.1% more validation records than the ROA-only baseline. Their end-to-end overhead is therefore not a pure cost of the priority field.
+
+`End-to-end simulation` includes input loading, index construction, and route validation. `ROV lookup` isolates validation of the 250,000 routes after loading and index construction.
 
 ## Boundaries
 
