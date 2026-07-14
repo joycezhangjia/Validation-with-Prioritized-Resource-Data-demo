@@ -1,0 +1,60 @@
+{
+  "roas": [
+    {
+      "source": "level1-rpki",
+      "priority": 100,
+      "prefix": "10.0.1.0/24",
+      "maxLength": 24,
+      "asn": "AS65010"
+    },
+    {
+      "source": "level1-rpki",
+      "priority": 100,
+      "prefix": "10.0.2.0/24",
+      "maxLength": 24,
+      "asn": "AS65020"
+    },
+    {
+      "source": "level1-rpki",
+      "priority": 100,
+      "prefix": "10.0.3.0/24",
+      "maxLength": 24,
+      "asn": "AS65030"
+    },
+    {
+      "source": "level2-local",
+      "priority": 50,
+      "prefix": "10.0.3.0/24",
+      "maxLength": 24,
+      "asn": "AS65099"
+    },
+    {
+      "source": "level2-local",
+      "priority": 50,
+      "prefix": "10.0.4.0/24",
+      "maxLength": 24,
+      "asn": "AS65040"
+    },
+    {
+      "source": "level2-local",
+      "priority": 50,
+      "prefix": "10.0.5.0/24",
+      "maxLength": 24,
+      "asn": "AS65050"
+    },
+    {
+      "source": "level3-ai",
+      "priority": 10,
+      "prefix": "10.0.5.0/24",
+      "maxLength": 24,
+      "asn": "AS65051"
+    },
+    {
+      "source": "level3-ai",
+      "priority": 10,
+      "prefix": "10.0.6.0/24",
+      "maxLength": 24,
+      "asn": "AS65060"
+    }
+  ]
+}

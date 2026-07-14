@@ -1,0 +1,9 @@
+RTR neighbor is 127.0.0.1, port 8341
+ State: established
+ Description: metadata-priority-cache
+ Version: 1 min 0 Session ID: 8341 Serial #: 1
+ Priority: 100
+ Refresh: 3600, Retry: 600, Expire: 7200
+
+  RTR RefreshTimer     due in 00:59:47
+  RTR ExpireTimer      due in 01:59:47
