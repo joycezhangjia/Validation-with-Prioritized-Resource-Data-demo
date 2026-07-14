@@ -1,0 +1,49 @@
+{
+  "build_elapsed_sec": 21.613816123455763,
+  "files": {
+    "roa_standard": {
+      "path": "generated/rtr-payloads/roa-standard.bin",
+      "records": 941946,
+      "ipv4": 722421,
+      "ipv6": 219525,
+      "bytes": 21473220,
+      "elapsed_sec": 6.702945880591869
+    },
+    "model_b_l2": {
+      "path": "generated/rtr-payloads/model-b-level2-standard.bin",
+      "records": 250000,
+      "ipv4": 201145,
+      "ipv6": 48855,
+      "bytes": 5586260,
+      "elapsed_sec": 1.7536397986114025
+    },
+    "model_b_l3": {
+      "path": "generated/rtr-payloads/model-b-level3-standard.bin",
+      "records": 250000,
+      "ipv4": 201145,
+      "ipv6": 48855,
+      "bytes": 5586260,
+      "elapsed_sec": 1.7745582722127438
+    },
+    "model_c": {
+      "path": "generated/rtr-payloads/model-c-priority-metadata.bin",
+      "records": 1441946,
+      "ipv4": 1124711,
+      "ipv6": 317235,
+      "bytes": 32645740,
+      "elapsed_sec": 10.286995142698288
+    }
+  },
+  "model_payload_bytes": {
+    "R": 21473220,
+    "A": 21473220,
+    "B": 32645740,
+    "C": 32645740
+  },
+  "model_rtr_sessions": {
+    "R": 1,
+    "A": 1,
+    "B": 3,
+    "C": 1
+  }
+}

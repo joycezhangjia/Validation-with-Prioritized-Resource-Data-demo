@@ -1,0 +1,4 @@
+raw/*.tsv
+generated/
+__pycache__/
+.venv/

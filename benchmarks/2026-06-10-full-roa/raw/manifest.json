@@ -1,0 +1,69 @@
+{
+  "date": "2026-06-10",
+  "method": "streamed over SSH; source host read only",
+  "sample_size": 250000,
+  "sources": {
+    "roa": "/mnt/demo/multi_source_data/2026-06-10/roa_data/2026-06-10-0000",
+    "routes": "/mnt/demo/multi_source_data/2026-06-10/bgp_route/checklog/total/total-json-20260610-nopch.json",
+    "cro": "/mnt/demo/multi_source_data/2026-06-10/cro_data/cro_mdis_2026-06-10",
+    "irr4": "/mnt/demo/multi_source_data/2026-06-10/irr_data/irr-route-total-2026-06-10",
+    "irr6": "/mnt/demo/multi_source_data/2026-06-10/irr_data/irr-route6-total-2026-06-10"
+  },
+  "routes": {
+    "source": "/mnt/demo/multi_source_data/2026-06-10/bgp_route/checklog/total/total-json-20260610-nopch.json",
+    "output": "bgp_routes.tsv",
+    "input_records_read": 250000,
+    "selected_unique_records": 250000,
+    "duplicates_skipped": 0,
+    "invalid_records_skipped": 0,
+    "ipv4": 201145,
+    "ipv6": 48855
+  },
+  "roa": {
+    "source": "/mnt/demo/multi_source_data/2026-06-10/roa_data/2026-06-10-0000",
+    "output": "roa-full.tsv",
+    "input_records_read": 941946,
+    "selected_unique_records": 941946,
+    "duplicates_skipped": 0,
+    "invalid_records_skipped": 0,
+    "ipv4": 722421,
+    "ipv6": 219525
+  },
+  "cro": {
+    "source": "/mnt/demo/multi_source_data/2026-06-10/cro_data/cro_mdis_2026-06-10",
+    "output": "cro.tsv",
+    "input_records_read": 1060992,
+    "selected_unique_records": 250000,
+    "duplicates_skipped": 0,
+    "invalid_records_skipped": 0,
+    "records_skipped_after_afi_target": 810992,
+    "ipv4": 201145,
+    "ipv6": 48855,
+    "address_family_targets_match_route_sample": true
+  },
+  "irr": {
+    "output": "irr.tsv",
+    "selected_unique_records": 250000,
+    "ipv4": 201145,
+    "ipv6": 48855,
+    "address_family_targets_match_route_sample": true,
+    "inputs": {
+      "ipv4": {
+        "source": "/mnt/demo/multi_source_data/2026-06-10/irr_data/irr-route-total-2026-06-10",
+        "target": 201145,
+        "input_records_read": 203360,
+        "selected_unique_records": 201145,
+        "duplicates_skipped": 2215,
+        "invalid_records_skipped": 0
+      },
+      "ipv6": {
+        "source": "/mnt/demo/multi_source_data/2026-06-10/irr_data/irr-route6-total-2026-06-10",
+        "target": 48855,
+        "input_records_read": 48925,
+        "selected_unique_records": 48855,
+        "duplicates_skipped": 70,
+        "invalid_records_skipped": 0
+      }
+    }
+  }
+}
