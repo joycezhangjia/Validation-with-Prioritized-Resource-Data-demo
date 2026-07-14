@@ -1,0 +1,12 @@
+{
+  "date": "2026-06-10",
+  "max_per_file": 250000,
+  "counts": {
+    "bgp_routes": 250000,
+    "roa": 250000,
+    "cro": 250000,
+    "irr": 250000
+  },
+  "afi": "IPv4 only for this first benchmark",
+  "source": "/mnt/demo/multi_source_data/2026-06-10 on 72, read-only"
+}
