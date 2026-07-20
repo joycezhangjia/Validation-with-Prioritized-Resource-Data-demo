@@ -36,6 +36,9 @@ sbin_src="${dir}/openbsd/src/usr.sbin"
 do_cp_libc() {
 	sed "/DEF_WEAK/d" < "${1}" > "${2}"/`basename "${1}"`
 }
+do_cp_split_sha2() {
+	sed "/DEF_WEAK/d ; /MAKE_CLONE/d" < "${1}" > "${2}"/`basename "${1}"`
+}
 do_cp_include() {
 	sed "/DECLS/d ; /cdefs.h/d" < "${1}" > "${2}"/`basename "${1}"`
 }
@@ -64,7 +67,13 @@ ${CP_LIBC} "${libc_src}/stdlib/strtonum.c" compat
 ${CP_LIBC} "${libc_src}/crypt/arc4random.c" compat
 ${CP_LIBC} "${libc_src}/crypt/arc4random_uniform.c" compat
 ${CP_LIBC} "${libc_src}/crypt/chacha_private.h" compat
-${CP_LIBC} "${libc_src}/hash/sha2.c" compat
+if [ -f "${libc_src}/hash/sha2.c" ]; then
+	${CP_LIBC} "${libc_src}/hash/sha2.c" compat
+else
+	# OpenBSD split the SHA-2 implementation into SHA-256 and SHA-512 files.
+	do_cp_split_sha2 "${libc_src}/hash/sha256.c" compat
+	do_cp_split_sha2 "${libc_src}/hash/sha512.c" compat
+fi
 ${CP_LIBC} "${libc_src}/hash/siphash.c" compat
 ${CP_LIBC} "${libc_src}/gen/vis.c" compat
 ${CP_LIBC} "${libc_src}/net/inet_net_pton.c" compat
